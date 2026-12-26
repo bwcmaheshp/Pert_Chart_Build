@@ -1,1 +1,43 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/><meta http-equiv="Pragma" content="no-cache"/><meta http-equiv="Expires" content="0"/><link rel="icon" href="/Pert_Chart_Build/bwc-logo.png"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Web site created using create-react-app"/><title>Pert Chart</title><script defer="defer" src="/Pert_Chart_Build/static/js/main.js?v=1795407503455"></script><link href="/Pert_Chart_Build/static/css/main.css?v=1795407503455" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+<!doctype html>
+<!--
+  Dashboard Factory: 3DEXPERIENCE dashboard widget (UWA widget page).
+  Add this page's HTTPS URL to a dashboard with "Run Your App" (or have the
+  platform administrator register it as an additional app). The platform
+  provides the `widget` object and the DS modules; see docs/DEPLOYMENT.md.
+-->
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:widget="http://www.netvibes.com/ns/" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard Factory</title>
+    <meta name="author" content="BWC Labs" />
+    <meta name="description" content="Attribute-driven dashboards on 3DEXPERIENCE federated search." />
+    <meta name="version" content="1.1.0" />
+    <meta name="apiVersion" content="1.3" />
+    <meta name="debugMode" content="false" />
+    <meta name="strictMode" content="false" />
+    <meta name="autoRefresh" content="0" />
+    <widget:preferences>
+      <!-- Widget state (views, set-up choices, columns) as one JSON value, scoped by tenant, user and context. -->
+      <widget:preference type="hidden" name="df_prefs" defaultValue="{}" />
+      <!-- The view opened on start-up. Saved dashboards are added to this list at run time (widget.addPreference). -->
+      <widget:preference type="list" name="df_default_view" label="Default view" defaultValue="activity">
+        <widget:option label="My Activity" value="activity" />
+        <widget:option label="Overview (all types)" value="overview" />
+        <widget:option label="Home" value="home" />
+        <widget:option label="Project Schedule" value="schedule" />
+        <widget:option label="Project Tracker" value="tracker" />
+        <widget:option label="Open Change Actions" value="preset:changes" />
+        <widget:option label="Engineering Release Status" value="preset:release" />
+        <widget:option label="My Open Issues" value="preset:myissues" />
+        <widget:option label="Risks to Watch" value="preset:risks" />
+      </widget:preference>
+      <!-- The Credentials list (ctx_credentials) is added at start-up with widget.addPreference, once the user's contexts are known. -->
+    </widget:preferences>
+    <script defer src="./assets/dashboard-factory.js?v=db8d815c5f3e"></script>
+    <link rel="stylesheet" href="./assets/dashboard-factory.css?v=1a0d2f48f2e3">
+  </head>
+  <body>
+    <div id="dashboard-factory"></div>
+  </body>
+</html>
